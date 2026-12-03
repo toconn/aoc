@@ -1,5 +1,10 @@
 package main
 
+// Rules
+// 1. Track rate of change between values
+// 2. If rate of change is out of range (<1, >3), return false
+// 3. If rate is in the opposite direction (from any 2 sets), return false
+
 // Answer: 624
 
 import (

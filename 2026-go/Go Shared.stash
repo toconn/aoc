@@ -1,0 +1,643 @@
+# Go Shared
+<meta>index: none<>
+
+
+
+# Fundamentals
+@ package, import, module, basics
+
+
+### Go Shared - File
+
+<cb>shared/shared.go<>
+
+<cb>shared/shared-advent.go<>
+
+The source files that make up the shared package.
+
+@
+@ source, files, package
+
+
+
+### Go Shared - Import
+
+<cb>package shared<>
+
+The package name; import it to use every command in this document.
+
+@
+@ package, module, use
+
+
+
+# Collections
+@ list, slice, array, map, collection, items
+
+
+### ArrayContains
+
+<cb>= ArrayContains(<v>array<>, <v>value<>)<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true if the slice contains the value. Generic over comparable types.
+
+@
+@ array contains, ArrayContains, slice, list, contains, has, in, find, exists, generic
+
+
+
+### MapContains
+
+<cb>= MapContains(<v>m<>, <v>key<>)<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true if the map contains the key. Generic.
+
+@
+@ map contains, MapContains, dictionary, dict, contains, has, key, exists, generic
+
+
+
+# Conversions
+@ convert, cast, parse, type
+
+
+### IntToString
+
+<cb>= IntToString(<v>value<>)<>
+
+Returns:
+
+<cb>string<>
+
+
+Converts an int to a string.
+
+@
+@ int to string, IntToString, int, integer, string, text, convert, itoa, to string
+
+
+
+### ToInt
+
+<cb>= ToInt(<v>text<>)<>
+
+Returns:
+
+<cb>int<>
+
+
+Converts a string to an int. Exits the program with an error message if it can't be converted.
+
+@
+@ to int, ToInt, int, integer, string, text, convert, atoi, parse, exit
+
+
+
+### ToInts
+
+<cb>= ToInts(<v>items<>)<>
+
+Returns:
+
+<cb>[]int<>
+
+
+Converts a slice of strings to a slice of ints. Exits the program if any item can't be converted.
+
+@
+@ to ints, ToInts, ints, integers, strings, list, slice, convert, parse
+
+
+
+# File Commands
+@ file, files, io, read, write, lines, text file
+
+
+### IsEndOfFile
+
+<cb>= IsEndOfFile(<v>err<>)<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true if the error indicates End of File (EOF).
+
+@
+@ is end of file, IsEndOfFile, eof, io, error, err, end, file, read
+
+
+
+### ReadLines
+
+<cb>lines, err = ReadLines(<v>path<>)<>
+
+Returns:
+
+<cb>[]string, error<>
+
+
+Reads a text file and returns all the lines as a slice.
+
+@
+@ read lines, ReadLines, read, load, text file, lines, slice, open, scanner
+
+
+
+### ReadLinesWithoutCommentsBlanks
+
+<cb>lines, err = ReadLinesWithoutCommentsBlanks(<v>path<>)<>
+
+Returns:
+
+<cb>[]string, error<>
+
+
+Reads a text file and returns its lines, minus comment lines and blank lines.
+
+Comments are lines starting with # or //. See IsComment.
+
+@
+@ read lines without comments blanks, ReadLinesWithoutCommentsBlanks, read, load, text file, lines, comments, blanks, blank, remove, strip, skip
+
+
+
+### Write
+
+<cb>err = Write(<v>path<>, <v>contents<>)<>
+
+Returns:
+
+<cb>error<>
+
+
+Writes a string to a file, creating or overwriting it.
+
+@
+@ write, Write, save, create, overwrite, text file, contents, string
+
+
+
+### WriteLines
+
+<cb>err = WriteLines(<v>path<>, <v>lines<>)<>
+
+Returns:
+
+<cb>error<>
+
+
+Writes a slice of strings to a text file, one per line.
+
+Each line is followed by a newline, including the last.
+
+@
+@ write lines, WriteLines, write, save, create, overwrite, text file, lines, slice
+
+
+
+### WriteLinesToFile
+
+<cb>err = WriteLinesToFile(<v>path<>, <v>lines<>)<>
+
+Returns:
+
+<cb>error<>
+
+
+Writes a slice of strings to a file, joined with newlines.
+
+No newline is added after the last line. See WriteLines.
+
+@
+@ write lines to file, WriteLinesToFile, write, save, create, overwrite, text file, lines, slice, join
+
+
+
+# String Functions
+@ string, strings, text, lines
+
+
+### CharacterCount
+
+<cb>= CharacterCount(<v>text<>)<>
+
+Returns:
+
+<cb>int<>
+
+
+Returns the number of characters (runes, not bytes) in the text.
+
+@
+@ character count, CharacterCount, length, len, count, characters, chars, runes, unicode, size
+
+
+
+### IsBlank
+
+<cb>= IsBlank(<v>text<>)<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true if the text is empty or only whitespace.
+
+@
+@ is blank, IsBlank, blank, empty, whitespace, trim, space
+
+
+
+### IsComment
+
+<cb>= IsComment(<v>text<>)<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true if the text starts with # or //.
+
+@
+@ is comment, IsComment, comment, hash, slash, prefix
+
+
+
+### NotBlank
+
+<cb>= NotBlank(<v>text<>)<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true if the text is not blank.
+
+@
+@ not blank, NotBlank, blank, empty, whitespace, not, text
+
+
+
+### NotComment
+
+<cb>= NotComment(<v>text<>)<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true if the text is not a comment.
+
+@
+@ not comment, NotComment, comment, not, hash, slash
+
+
+
+### RemoveBlanks
+
+<cb>= RemoveBlanks(<v>lines<>)<>
+
+Returns:
+
+<cb>[]string<>
+
+
+Returns the lines with blank lines removed.
+
+@
+@ remove blanks, RemoveBlanks, remove, strip, filter, blank, empty, lines, slice
+
+
+
+### RemoveCommentsAndBlanks
+
+<cb>= RemoveCommentsAndBlanks(<v>lines<>)<>
+
+Returns:
+
+<cb>[]string<>
+
+
+Returns the lines with comment lines and blank lines removed.
+
+@
+@ remove comments and blanks, RemoveCommentsAndBlanks, remove, strip, filter, comments, blanks, blank, lines, slice
+
+
+
+# System Commands
+@ system, os, error handling, errors
+
+
+### ExitOnError
+
+<cb>ExitOnError(<v>message<>, <v>err<>)<>
+
+If err is not nil, prints the message as an error and the err, then exits with code 2. Does nothing if err is nil.
+
+@
+@ exit on error, ExitOnError, exit, quit, abort, terminate, error, err, fatal, stop
+
+
+
+### ReportOnError
+
+<cb>= ReportOnError(<v>message<>, <v>err<>)<>
+
+Returns:
+
+<cb>bool<>
+
+
+If err is not nil, prints the message as an error and the err, and returns true. Returns false if err is nil.
+
+Typical use: if ReportOnError("Couldn't open", err) { return err }
+
+@
+@ report on error, ReportOnError, report, error, err, print, check, if err
+
+
+
+# Advent Commands
+@ advent, advent of code, test, actual, mode, puzzle
+
+
+### IsTest
+
+<cb>= IsTest()<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true if the first command line argument is a prefix of 'test' (t, te, tes, test).
+
+Returns false when there are no arguments.
+
+@
+@ is test, IsTest, test, testing, mode, argument, arguments, args, command line, example data, advent
+
+
+
+### IsActual
+
+<cb>= IsActual()<>
+
+Returns:
+
+<cb>bool<>
+
+
+Returns true when not running in test mode. See IsTest.
+
+@
+@ is actual, IsActual, actual, real, mode, puzzle input, not test, advent
+
+
+
+### SelectForTestOrActual
+
+<cb>= SelectForTestOrActual(<v>actual<>, <v>test<>)<>
+
+Returns:
+
+<cb>string<>
+
+
+Returns the actual string when running for real, or the test string when in test mode.
+
+@
+@ select for test or actual, SelectForTestOrActual, select, choose, pick, test, actual, mode, file name, input, ternary, advent
+
+
+
+# Print Commands
+@ print, output, console, ui, display, terminal
+
+
+### Error
+
+<cb>Error(<v>message<>)<>
+
+Prints the message as an error (bold light red).
+
+@
+@ error, Error, print, red, output, console
+
+
+
+### Heading
+
+<cb>Heading(<v>heading<>)<>
+
+Prints a green heading line, padded with a rule to HeadingWidth, followed by a blank line.
+
+@
+@ heading, Heading, print, title, header, line, rule, green, output
+
+
+
+### ShortHeading
+
+<cb>ShortHeading(<v>heading<>)<>
+
+Prints a green heading line, padded with a rule to ShortHeadingWidth, followed by a blank line.
+
+@
+@ short heading, ShortHeading, print, heading, short, title, header, line, rule, green, output
+
+
+
+### Info
+
+<cb>Info(<v>message<>)<>
+
+Prints the message as information (light green).
+
+@
+@ info, Info, print, information, green, output, console
+
+
+
+### NL
+
+<cb>NL()<>
+
+Prints a new line.
+
+@
+@ nl, NL, print, newline, new line, blank line, output
+
+
+
+### Title
+
+<cb>Title(<v>name<>)<>
+
+Prints the name in a green box, with blank lines before and after.
+
+@
+@ title, Title, print, box, border, banner, green, output
+
+
+
+### Warn
+
+<cb>Warn(<v>message<>)<>
+
+Prints the message as a warning (bold light yellow). Same as Warning.
+
+@
+@ warn, Warn, print, warning, yellow, output, console
+
+
+
+### Warning
+
+<cb>Warning(<v>message<>)<>
+
+Prints the message as a warning (bold light yellow). Same as Warn.
+
+@
+@ warning, Warning, print, warn, yellow, output, console
+
+
+
+
+# Constants
+@ constants, const, values
+
+
+
+### Layout Constants
+@ layout, width, indent, separator, newline, column, heading width, short heading width
+
+Widths and strings used for formatting output.
+
+<card><t><h>Constant<|>Value<>
+Column1Width<|>30
+ColumnSeparator<|>": "
+HeadingWidth<|>60
+Indent<|>"    "
+Newline<|>"\\n"
+ShortHeadingWidth<|>40
+<><>
+
+
+
+# Color Constants
+@ colours, colors, ansi, escape, terminal
+
+
+
+### Color - Special Codes
+@ default, reset, color, colour
+
+ANSI codes that restore the default colors.
+
+<card><t>DefaultColor
+DefaultBackground
+ResetColor<|>DefaultColor + DefaultBackground
+Reset<|>ResetColor
+<><>
+
+
+
+### Color - Foreground
+@ foreground, text color, colour, black, gray, white, blue, cyan, green, purple, magenta, red, yellow, light
+
+ANSI foreground (text) color codes.
+
+<card><t>Black<|><color Black>●<>
+DarkGray<|><color DarkGray>●<>
+LightGray<|><color LightGray>●<>
+White<|><color White>●<>
+Blue<|><color Blue>●<>
+Cyan<|><color Cyan>●<>
+Green<|><color Green>●<>
+Purple<|><color Magenta>●<><|>= Magenta
+Magenta<|><color Magenta>●<>
+Red<|><color Red>●<>
+Yellow<|><color Yellow>●<>
+LightBlue<|><color #8080FF>●<>
+LightCyan<|><color #80FFFF>●<>
+LightGreen<|><color #80FF80>●<>
+LightPurple<|><color #FF80FF>●<><|>= Light Magenta
+LightMagenta<|><color #FF80FF>●<>
+LightRed<|><color #FF8080>●<>
+LightYellow<|><color #FFFF80>●<><><>
+
+
+### Color - Background
+@ background, on, colour, black, gray, white, blue, cyan, green, purple, magenta, red, yellow, light
+
+ANSI background color codes.
+
+<card><t>OnBlack<|><color Black>●<>
+OnDarkGray<|><color DarkGray>●<>
+OnLightGray<|><color LightGray>●<>
+OnWhite<|><color White>●<>
+OnBlue<|><color Blue>●<>
+OnCyan<|><color Cyan>●<>
+OnGreen<|><color Green>●<>
+OnPurple<|><color Magenta>●<><|>= Magenta
+OnMagenta<|><color Magenta>●<>
+OnRed<|><color Red>●<>
+OnYellow<|><color Yellow>●<>
+OnLightBlue<|><color #8080FF>●<>
+OnLightCyan<|><color #80FFFF>●<>
+OnLightGreen<|><color #80FF80>●<>
+OnLightPurple<|><color #FF80FF>●<><|>= Light Magenta
+OnLightMagenta<|><color #FF80FF>●<>
+OnLightRed<|><color #FF8080>●<>
+OnLightYellow<|><color #FFFF80>●<><><>
+
+
+
+### Color - Style
+@ style, bold, blink, dimmed, italic, reversed, strikethrough, underline
+
+ANSI text style codes.
+
+<card>Bold
+Blink
+Dimmed
+Italic
+Reversed
+Strikethrough
+Underline<>
+
+
+
+### Color - User Defined
+@ user defined, error, info, warning, annotate, annote, command, var, variable, semantic
+
+Named combinations of colors and styles for common uses.
+
+<card><t><h>Constant<|>Value<>
+ERROR<|>Bold + LightRed
+INFO<|>LightGreen
+WARNING<|>Bold + LightYellow
+Annatate<|>LightGray
+Annote<|>Annatate
+Command<|>Bold + Yellow
+Var<|>Italic + LightMagenta
+Variable<|>Var<><>
+
